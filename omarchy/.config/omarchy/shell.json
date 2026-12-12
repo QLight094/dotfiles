@@ -100,17 +100,17 @@
     "omarchy.lock"
   ],
   "dock": {
-    "autohide": true,
+    "background": "glassy",
     "pinned": [
-      "org.gnome.Nautilus",
-      "chromium",
-      "foot",
-      "omacalc",
-      "omawrite",
-      "X",
-      "YouTube"
+      "discord",
+      "enteauth",
+      "Beeper",
+      "zen",
+      "com.mitchellh.ghostty",
+      "org.gnome.Nautilus"
     ],
-    "position": "bottom"
+    "position": "right",
+    "visibility": "always"
   },
   "idle": {
     "lock": 300,
