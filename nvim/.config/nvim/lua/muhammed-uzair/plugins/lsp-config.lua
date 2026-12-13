@@ -33,9 +33,18 @@ return {
 			vim.lsp.config("lua_ls", { capabilities = capabilities })
 			vim.lsp.enable("lua_ls")
 
-      -- Rust Configuration
-      vim.lsp.config("rust-analyzer", {capabilities = capabilities})
-      vim.lsp.enable("rust-analyzer")
+			-- Rust Configuration
+			vim.lsp.config("rust-analyzer", { capabilities = capabilities })
+			vim.lsp.enable("rust-analyzer")
+
+			-- QML Configuration
+			vim.lsp.config("qmlls", {
+				cmd = { "/usr/lib/qt6/bin/qmlls" },
+				filetypes = { "qml" },
+				root_markers = { ".git" },
+				capabilities = capabilities,
+			})
+			vim.lsp.enable("qmlls")
 
 			-- 4. Modern Diagnostic Config
 			vim.diagnostic.config({
