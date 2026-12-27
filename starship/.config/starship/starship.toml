@@ -50,7 +50,7 @@ disabled = false
 style = "bg:pink fg:base"
 
 [os.symbols]
-Arch = "󰣇 "
+NixOS = " "
 Linux = "󰌽 "
 
 [username]
