@@ -1,2 +1,2 @@
-command = /usr/bin/zsh -l
+command = /run/current-system/sw/bin/zsh
 theme = Catppuccin Mocha
