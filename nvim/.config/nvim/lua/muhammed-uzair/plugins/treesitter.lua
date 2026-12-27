@@ -11,7 +11,7 @@ return {
 				"lua",
 				"toml",
 				"zsh",
-				"qmljs",
+				"nix",
 			},
 		},
 	},

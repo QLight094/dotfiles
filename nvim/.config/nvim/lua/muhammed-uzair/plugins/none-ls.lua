@@ -7,6 +7,9 @@ return {
 				-- lua
 				null_ls.builtins.formatting.stylua,
 
+				-- nix
+				null_ls.builtins.formatting.nixfmt,
+				null_ls.builtins.diagnostics.statix,
 			},
 		})
 

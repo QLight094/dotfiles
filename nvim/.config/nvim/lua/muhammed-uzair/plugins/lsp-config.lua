@@ -37,16 +37,10 @@ return {
 			vim.lsp.config("rust-analyzer", { capabilities = capabilities })
 			vim.lsp.enable("rust-analyzer")
 
-			-- QML Configuration
-			vim.lsp.config("qmlls", {
-				cmd = { "/usr/lib/qt6/bin/qmlls" },
-				filetypes = { "qml" },
-				root_markers = { ".git" },
-				capabilities = capabilities,
-			})
-			vim.lsp.enable("qmlls")
+      -- Nix Configuration
+      vim.lsp.config("nil_ls", {capabilities = capabilities})
+      vim.lsp.enable("nil_ls")
 
-			-- 4. Modern Diagnostic Config
 			vim.diagnostic.config({
 				virtual_text = {
 					prefix = "●",
