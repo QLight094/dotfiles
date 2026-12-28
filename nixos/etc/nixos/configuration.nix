@@ -36,6 +36,7 @@ in
   # Set your time zone.
   time.timeZone = "Asia/Dubai";
 
+  programs.nix-ld.enable = true;
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -97,6 +98,26 @@ in
     ];
   };
 
+  # Required so Kanata can create virtual keyboard devices
+  boot.kernelModules = [ "uinput" ];
+  hardware.uinput.enable = true;
+
+  services.kanata = {
+    enable = true;
+    keyboards = {
+      default = {
+        # Optional: specify exact keyboard paths from `ls /dev/input/by-path/*kbd*`
+        # (Leaving `devices = [ ];` lets Kanata auto-detect keyboards)
+        devices = [ ];
+
+        # Put any defcfg options here instead of inside your .kbd file
+        extraDefCfg = "process-unmapped-keys yes";
+
+        # Load your existing Kanata config file cleanly
+        config = builtins.readFile /home/muhammed-uzair/kanata.kbd;
+      };
+    };
+  };
   # Install firefox.
   programs.firefox.enable = true;
 
@@ -121,6 +142,16 @@ in
     stow
     zoxide
     zen-browser.default
+    rustup
+    gcc
+    unzip
+    zip
+    curl
+    wget
+    gnumake
+    tree-sitter
+    beeper
+    discord
   ];
 
     hardware.bluetooth = {
