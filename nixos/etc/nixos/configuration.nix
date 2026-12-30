@@ -11,10 +11,10 @@ let
 in
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -26,6 +26,11 @@ in
   networking.hostName = "muhammed-uzairs-pc"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
+  boot.kernelParams = [
+    "acpi.ec_no_wakeup=1" # Stops the Lenovo Embedded Controller from freezing during S0ix sleep
+    "pcie_aspm=off" # Prevents PCIe link power-down from locking up the bus on older Ice Lake BIOSes
+    "acpi_osi=Linux" # Forces Lenovo ACPI tables to use standard Linux power paths instead of broken Windows Modern Standby hooks
+  ];
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
@@ -68,7 +73,7 @@ in
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
-  
+
   # Ensures proprietary Wi-Fi/Bluetooth chip firmware (Intel, Realtek, MediaTek, Broadcom) is loaded
   hardware.enableAllFirmware = true;
 
@@ -91,10 +96,13 @@ in
   users.users."muhammed-uzair" = {
     isNormalUser = true;
     description = "Muhammed Uzair";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -123,6 +131,11 @@ in
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  environment.sessionVariables.XDG_DATA_DIRS = [
+    "/var/lib/flatpak/exports/share"
+    "$HOME/.local/share/flatpak/exports/share"
+  ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -154,7 +167,7 @@ in
     discord
   ];
 
-    hardware.bluetooth = {
+  hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
   };
